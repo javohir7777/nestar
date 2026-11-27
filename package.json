@@ -11,16 +11,16 @@
 		"format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
 		"start": "nest start",
 		"start:dev": "nest start --watch",
-		"start:dev:batch": "nest start nestar-batch --watch",
+		"start:dev:batch": "nest start nestor-batch --watch",
 		"start:debug": "nest start --debug --watch",
-		"start:prod": "NODE_ENV=production node dist/apps/nestar-api/main",
-		"start:prod:batch": "node dist/apps/nestar-api/main",
-		"lint": "oxlint --type-aware src/ test/",
+		"start:prod": "NODE_ENV=production node dist/apps/nestor-api/main",
+		"start:prod:batch": "node dist/apps/nestor-batch/main",
+		"lint": "oxlint --type-aware apps/ libs/",
 		"test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
 		"test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
 		"test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
 		"test:debug": "node --inspect-brk --experimental-vm-modules -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-		"test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --projects \"./apps/nestar-api/test/jest-e2e.json\" \"./apps/nestar-batch/test/jest-e2e.json\""
+		"test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --projects \"./apps/nestor-api/test/jest-e2e.json\" \"./apps/nestor-batch/test/jest-e2e.json\""
 	},
 	"dependencies": {
 		"@apollo/server": "^4.9.5",
