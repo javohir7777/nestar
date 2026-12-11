@@ -62,7 +62,8 @@ export class BoardArticleService {
 				targetBoartArticle.articleViews++;
 			}
 
-			// meLiked
+			const likeInput = { memberId, likeRefId: articleId, likeGroup: LikeGroup.ARTICLE };
+			targetBoartArticle.meLiked = await this.likeService.checkLikeExistence(likeInput);
 		}
 
 		targetBoartArticle.memberData = await this.memberService.getMember(null, targetBoartArticle.memberId);
@@ -127,7 +128,7 @@ export class BoardArticleService {
 	}
 
 	public async likeTargetBoardArticle(memberId: Types.ObjectId, likeRefId: Types.ObjectId): Promise<BoardArticle> {
-		const target: BoardArticle | null = await this.boardArticleModel
+		const target: BoardArticle = await this.boardArticleModel
 			.findOne({ _id: likeRefId, articleStatus: BoardArticleStatus.ACTIVE })
 			.exec();
 		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
@@ -138,7 +139,6 @@ export class BoardArticleService {
 			likeGroup: LikeGroup.ARTICLE,
 		};
 
-		// LIKE TOGGLE
 		const modifier: number = await this.likeService.likeToggle(input);
 		const result = await this.boardArticleStatsEditor({ _id: likeRefId, targetKey: 'articleLikes', modifier });
 

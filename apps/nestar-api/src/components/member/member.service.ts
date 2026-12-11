@@ -88,7 +88,9 @@ export class MemberService {
 				targetMember.memberViews++;
 			}
 
-			// meLikes
+			const likeInput = { memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER };
+			targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
+
 			// meFollowed
 		}
 		return targetMember;
@@ -119,9 +121,7 @@ export class MemberService {
 	}
 
 	public async likeTargetMember(memberId: Types.ObjectId, likeRefId: Types.ObjectId): Promise<Member> {
-		const target: Member = await this.memberModel
-			.findOne({ _id: likeRefId, memberStatus: MemberStatus.ACTIVE })
-			.exec();
+		const target: Member = await this.memberModel.findOne({ _id: likeRefId, memberStatus: MemberStatus.ACTIVE }).exec();
 		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		const input: LikeInput = {
@@ -130,7 +130,6 @@ export class MemberService {
 			likeGroup: LikeGroup.MEMBER,
 		};
 
-		// LIKE TOGGLE
 		const modifier: number = await this.likeService.likeToggle(input);
 		const result = await this.memberStatsEditor({ _id: likeRefId, targetKey: 'memberLikes', modifier });
 
